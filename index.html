@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMIÈRE | Artisan Lighting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    /* Critical Inline CSS for Initial Paint */
+    body {
+      /* opacity: 0; */
+      transition: opacity 0.5s ease-in;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body.loaded {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body class="light-off"> <!-- Default off state -->
+
+  <!-- Global Light Toggle -->
+  <div class="light-toggle-wrapper">
+    <span>Light:</span>
+    <label class="global-switch">
+      <input type="checkbox" id="global-light-toggle">
+      <span class="slider round"></span>
+    </label>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header sticky-header">
+    <div class="header-inner">
+      <div class="logo">LUMIÈRE</div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#shop" class="active">Shop</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-icons">
+        <button class="icon-btn search-btn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="icon-btn account-btn" aria-label="Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+        <button class="icon-btn cart-btn-toggle" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <div class="hero-light-overlay"></div>
+      </div>
+      <div class="hero-content fade-in-up">
+        <h1>Artisan Lighting</h1>
+        <p>A dialogue between light, material, and form</p>
+      </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section id="collections" class="section collections-grid">
+      <div class="container">
+        <!-- Collection Cards injected via JS or static -->
+        <div class="collection-card reveal-on-scroll" data-category="wall" style="transition-delay: 0.1s; cursor: pointer;">
+          <div class="img-wrapper"><img src="/images/wall-lamp-off.png" alt="Wall Sconces"></div>
+          <h3>Wall Sconces</h3>
+          <span id="wall-count">5 Products</span>
+        </div>
+        <div class="collection-card reveal-on-scroll" data-category="floor" style="transition-delay: 0.4s; cursor: pointer;">
+          <div class="img-wrapper"><img src="/images/floor-lamp-off.png" alt="Floor Lamps"></div>
+          <h3>Floor Lamps</h3>
+          <span id="floor-count">3 Products</span>
+        </div>
+        <div class="collection-card reveal-on-scroll" data-category="pendant" style="transition-delay: 0.7s; cursor: pointer;">
+          <div class="img-wrapper"><img src="/images/pendant-lamp-off.png" alt="Pendants"></div>
+          <h3>Pendants</h3>
+          <span id="pendant-count">4 Products</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Grid Section -->
+    <section id="shop" class="section products-section">
+      <div class="container-fluid">
+        <div class="section-header">
+          <h2>All Lighting <sup id="total-products-count">12</sup></h2>
+          <div class="controls">
+            <div class="view-options">
+              <span>View:</span>
+              <button data-view="small" class="view-btn">S</button>
+              <button data-view="medium" class="view-btn active">M</button>
+              <button data-view="large" class="view-btn">L</button>
+            </div>
+            <button class="filter-toggle-btn">+ Filter</button>
+          </div>
+        </div>
+
+        <!-- Filter Panel (Hidden by default) -->
+        <div class="filter-panel" id="filter-panel">
+          <div class="filter-group">
+            <h4>Category</h4>
+            <label><input type="checkbox" value="all" checked> All</label>
+            <label><input type="checkbox" value="wall"> Wall</label>
+            <label><input type="checkbox" value="floor"> Floor</label>
+            <label><input type="checkbox" value="pendant"> Pendant</label>
+            <label><input type="checkbox" value="table"> Table</label>
+          </div>
+          <div class="filter-group">
+            <h4>Sort By</h4>
+            <select id="sort-select">
+              <option value="newest">Newest</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="popular">Popularity</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid view-medium" id="product-grid">
+          <!-- Products injected via JS -->
+        </div>
+      </div>
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text reveal-on-scroll reveal-left">
+            <h2 class="section-title" style="font-size: 2.5rem; font-weight: 300; margin-bottom: 20px;">A Symphony of Light and Shadow</h2>
+            <p>At LUMIÈRE, we believe lighting is more than mere illumination. It is an art form, a crucial design element that shapes our perception of space and emotion. Our curated collection features pieces that tell a story through material, geometry, and the subtle interplay of light and shadow.</p>
+            <br>
+            <p>Every piece in our collection is crafted with meticulous attention to detail, using sustainable materials and ethically sourced components. We partner with visionary designers and master artisans who share our passion for pushing the boundaries of contemporary lighting design.</p>
+            <a href="#" class="cta-btn secondary-btn" style="margin-top: 30px; display: inline-block;">Our Story</a>
+          </div>
+          <div class="about-image reveal-on-scroll reveal-right">
+            <div class="img-wrapper" style="aspect-ratio: 4/5; overflow: hidden;">
+              <img src="/images/halo-floor-on.png" alt="Lumiere Studio" style="object-fit: cover; width: 100%; height: 100%;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="section-header" style="justify-content: center; border-bottom: none; flex-direction: column; align-items: center; text-align: center;">
+          <h2 class="reveal-on-scroll">Get in Touch</h2>
+          <p class="reveal-on-scroll" style="margin-top: 10px; color: var(--color-text-secondary);">We are here to assist you with any inquiries</p>
+        </div>
+        <div class="contact-grid reveal-on-scroll reveal-bottom">
+          <div class="contact-info">
+            <h3>Visit Our Gallery</h3>
+            <p>124 Artisan Ave, Design District</p>
+            <p>London, UK</p>
+            <h3 style="margin-top: 40px;">Contact Details</h3>
+            <p>Email: hello@lumiere.com</p>
+            <p>Phone: +44 20 7946 0958</p>
+            <h3 style="margin-top: 40px;">Opening Hours</h3>
+            <p>Mon - Fri: 10:00 - 18:00</p>
+            <p>Sat - Sun: By Appointment Only</p>
+          </div>
+          <form class="contact-form">
+            <div class="form-group">
+              <input type="text" placeholder="Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+              <textarea placeholder="Message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="cta-btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Shopping Cart</h3>
+      <button class="close-cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <!-- Cart Items injected via JS -->
+      <p class="empty-msg">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="subtotal">
+        <span>Subtotal</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <p class="shipping-note">Shipping & taxes calculated at checkout.</p>
+      <button class="checkout-btn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal (Quick View) -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-content">
+      <button class="close-modal">&times;</button>
+      <div class="modal-body" id="modal-body">
+        <!-- Product Details injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-content auth-content">
+      <button class="close-modal auth-close">&times;</button>
+      <div class="modal-body auth-body">
+        <h2 id="auth-title">Sign In</h2>
+        <p id="auth-subtitle">Log in to add items to your cart and checkout.</p>
+        <form id="auth-form" class="auth-form">
+          <div class="form-group" id="name-group" style="display: none;">
+            <input type="text" id="auth-name" placeholder="Full Name">
+          </div>
+          <div class="form-group">
+            <input type="email" id="auth-email" placeholder="Email Address" required>
+          </div>
+          <div class="form-group">
+            <input type="password" id="auth-password" placeholder="Password" required>
+          </div>
+          <button type="submit" class="cta-btn" id="auth-submit-btn" style="width: 100%; margin-top: 10px;">Sign In</button>
+        </form>
+        <div class="auth-switch">
+          <span id="auth-switch-text">Don't have an account?</span>
+          <button type="button" id="auth-switch-btn" class="auth-switch-btn">Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Designers</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">All Lighting</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Subscribe for updates and design inspiration.</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Email Address">
+          <button type="submit">→</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 LUMIÈRE. All rights reserved.</p>
+      <div class="socials">
+        <a href="#">IG</a>
+        <a href="#">FB</a>
+        <a href="#">PI</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
